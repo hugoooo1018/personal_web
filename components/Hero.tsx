@@ -15,47 +15,34 @@ export default function Hero() {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center px-4 py-20 bg-gradient-to-b from-gray-50 to-white">
+    <section className="min-h-screen flex items-center justify-center bg-[#051c2c] px-4 py-20">
       <div className="max-w-6xl w-full">
-        <div className="flex flex-col md:flex-row items-center gap-12 md:gap-20">
-          {/* 照片区域 */}
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          {/* 文字区域 - 左侧 */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
-            className="flex-shrink-0"
+            className="order-2 md:order-1"
           >
-            <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden shadow-2xl border-4 border-white">
-              <Image
-                src="/assets/photo.jpg"
-                alt="胡修齐"
-                fill
-                className="object-cover"
-                priority
-              />
-            </div>
-          </motion.div>
-
-          {/* 文字区域 */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex-1 text-center md:text-left"
-          >
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
+            <h1 className="text-5xl md:text-7xl font-serif font-bold text-white mb-6 leading-tight">
               Hi 我是胡修齐！
             </h1>
             
-            <p className="text-xl md:text-2xl text-gray-600 mb-8 leading-relaxed">
-              用数据建模驱动业务增长，用 AI Agent 重塑工作流程。
-            </p>
+            <div className="mb-8">
+              <p className="text-2xl md:text-3xl text-gray-200 mb-3 font-serif leading-relaxed">
+                用数据建模驱动业务增长，用 AI 重塑工作流程
+              </p>
+              <p className="text-xl md:text-2xl text-[#00a3e0] italic font-sans-en">
+                Driven By Data, Empowered by AI
+              </p>
+            </div>
 
             <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-full text-lg font-semibold shadow-lg transition-colors duration-300"
+              className="inline-flex items-center gap-3 bg-[#0047bb] hover:bg-[#003d99] text-white px-10 py-5 text-lg font-medium transition-colors duration-300"
             >
               {copied ? (
                 <>
@@ -70,9 +57,27 @@ export default function Hero() {
               )}
             </motion.button>
 
-            <p className="mt-8 text-gray-500 text-sm">
+            <p className="mt-8 text-gray-400 text-base">
               hugocandoit@163.com
             </p>
+          </motion.div>
+
+          {/* 照片区域 - 右侧 */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="order-1 md:order-2 flex justify-center md:justify-end"
+          >
+            <div className="relative w-72 h-72 md:w-96 md:h-96">
+              <Image
+                src="/assets/photo.jpg"
+                alt="胡修齐"
+                fill
+                className="object-cover"
+                priority
+              />
+            </div>
           </motion.div>
         </div>
       </div>
