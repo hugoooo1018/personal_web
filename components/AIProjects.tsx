@@ -1,17 +1,24 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Bot, FileText, ExternalLink } from 'lucide-react';
+import { Bot, FileText, ExternalLink, Rss, TrendingUp } from 'lucide-react';
 
 interface Project {
   title: string;
   description: string;
   workflow: string[];
-  icon: 'bot' | 'document';
+  icon: 'bot' | 'document' | 'rss' | 'trending';
   link?: string;
 }
 
 const projects: Project[] = [
+  {
+    title: 'AI Pulse Tracker',
+    description: '智能 AI 动态追踪系统，实时监测全球 AI 领域最新动态、产品发布和技术突破，通过自动化数据收集和 AI 分析提供行业洞察',
+    workflow: ['多源数据采集', 'AI 智能分析', '趋势识别', '个性化呈现'],
+    icon: 'trending',
+    link: 'https://github.com/hugoooo1018/ai-pulse-tracker',
+  },
   {
     title: 'Coze 求职邮件 Agent',
     description: '智能化求职邮件生成系统，帮助求职者快速生成个性化求职邮件',
@@ -28,9 +35,22 @@ const projects: Project[] = [
 ];
 
 export default function AIProjects() {
+  const getIcon = (iconType: string) => {
+    switch (iconType) {
+      case 'bot':
+        return <Bot className="w-7 h-7" />;
+      case 'rss':
+        return <Rss className="w-7 h-7" />;
+      case 'trending':
+        return <TrendingUp className="w-7 h-7" />;
+      default:
+        return <FileText className="w-7 h-7" />;
+    }
+  };
+
   return (
     <section className="py-20 px-4 bg-[#f5f5f5]">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -41,7 +61,7 @@ export default function AIProjects() {
           AI & Tech Projects
         </motion.h2>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, index) => (
             <motion.div
               key={project.title}
@@ -53,15 +73,11 @@ export default function AIProjects() {
             >
               <div className="flex items-start gap-4 mb-6">
                 <div className="w-14 h-14 bg-[#0047bb] flex items-center justify-center text-white flex-shrink-0">
-                  {project.icon === 'bot' ? (
-                    <Bot className="w-7 h-7" />
-                  ) : (
-                    <FileText className="w-7 h-7" />
-                  )}
+                  {getIcon(project.icon)}
                 </div>
                 <div className="flex-1">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-2xl font-serif font-bold text-[#051c2c] mb-2">
+                    <h3 className="text-xl font-serif font-bold text-[#051c2c] mb-2">
                       {project.title}
                     </h3>
                     {project.link && (
@@ -75,24 +91,22 @@ export default function AIProjects() {
                       </a>
                     )}
                   </div>
-                  <p className="text-[#666666]">{project.description}</p>
+                  <p className="text-[#666666] text-sm">{project.description}</p>
                 </div>
               </div>
 
               <div className="bg-[#f5f5f5] p-5">
-                <h4 className="text-sm font-bold text-[#051c2c] mb-3 uppercase tracking-wide">
+                <h4 className="text-xs font-bold text-[#051c2c] mb-3 uppercase tracking-wide">
                   工作流程
                 </h4>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap gap-2">
                   {project.workflow.map((step, i) => (
-                    <div key={step} className="flex items-center gap-2">
-                      <span className="bg-[#0047bb] text-white px-4 py-2 text-sm font-medium">
-                        {step}
-                      </span>
-                      {i < project.workflow.length - 1 && (
-                        <span className="text-[#666666]">→</span>
-                      )}
-                    </div>
+                    <span
+                      key={step}
+                      className="bg-[#0047bb] text-white px-3 py-1.5 text-xs font-medium"
+                    >
+                      {step}
+                    </span>
                   ))}
                 </div>
               </div>
@@ -103,7 +117,7 @@ export default function AIProjects() {
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-[#0047bb] hover:text-[#003d99] font-medium transition-colors"
+                    className="inline-flex items-center gap-2 text-[#0047bb] hover:text-[#003d99] font-medium transition-colors text-sm"
                   >
                     访问项目
                     <ExternalLink className="w-4 h-4" />
