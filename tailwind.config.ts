@@ -9,21 +9,30 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
+        cream: {
+          50: '#FAF9F0',
+          100: '#F0EEE4',
+          200: '#E8E6DC',
+          300: '#D4D3CB',
+        },
+        dark: {
+          DEFAULT: '#141413',
+          secondary: '#30302E',
+          muted: '#6B6B69',
+        },
+        coral: {
+          DEFAULT: '#D97757',
+          light: '#E49A7F',
+          dark: '#C4613F',
+        },
+        gold: {
+          DEFAULT: '#EDA100',
+          light: '#F5BE4F',
         },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['"Source Serif 4"', '"Noto Serif SC"', 'Georgia', 'serif'],
       },
     },
   },

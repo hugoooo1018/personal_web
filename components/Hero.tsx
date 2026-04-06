@@ -1,78 +1,92 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Mail, Copy, Check } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowDown } from 'lucide-react';
 import Image from 'next/image';
+import { useLang } from './LanguageContext';
+
+const t = {
+  zh: {
+    tag: 'Data Modeling & AI',
+    greeting: 'Hi，我是',
+    name: '胡修齐',
+    desc: '用数据建模驱动业务增长，用 AI 重塑工作流程。',
+    slogan: 'Driven by data, empowered by AI.',
+    cta: '联系我',
+    resume: '查看简历',
+  },
+  en: {
+    tag: 'Data Modeling & AI',
+    greeting: "Hi, I'm",
+    name: 'Hugo Hu',
+    desc: 'Driving business growth through data modeling, reshaping workflows with AI.',
+    slogan: 'Driven by data, empowered by AI.',
+    cta: 'Contact Me',
+    resume: 'View Resume',
+  },
+};
 
 export default function Hero() {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText('hugocandoit@163.com');
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+  const { lang } = useLang();
+  const text = t[lang];
 
   return (
-    <section className="min-h-screen flex items-center justify-center bg-[#051c2c] px-4 py-20">
+    <section id="about" className="min-h-screen flex items-center justify-center px-6 pt-16">
       <div className="max-w-6xl w-full">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          {/* 文字区域 - 左侧 */}
+        <div className="grid md:grid-cols-5 gap-12 md:gap-16 items-center">
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            className="order-2 md:order-1"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+            className="md:col-span-3 order-2 md:order-1"
           >
-            <h1 className="text-5xl md:text-7xl font-serif font-bold text-white mb-6 leading-tight">
-              Hi 我是胡修齐！
-            </h1>
-            
-            <div className="mb-8">
-              <p className="text-2xl md:text-3xl text-gray-200 mb-3 font-serif leading-relaxed">
-                用数据建模驱动业务增长，用 AI 重塑工作流程
-              </p>
-              <p className="text-xl md:text-2xl text-[#00a3e0] italic font-sans-en">
-                Driven By Data, Empowered by AI
-              </p>
-            </div>
-
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={handleCopyEmail}
-              className="inline-flex items-center gap-3 bg-[#0047bb] hover:bg-[#003d99] text-white px-10 py-5 text-lg font-medium transition-colors duration-300"
-            >
-              {copied ? (
-                <>
-                  <Check className="w-5 h-5" />
-                  已复制！
-                </>
-              ) : (
-                <>
-                  <Mail className="w-5 h-5" />
-                  联系我
-                </>
-              )}
-            </motion.button>
-
-            <p className="mt-8 text-gray-400 text-base">
-              hugocandoit@163.com
+            <p className="text-sm text-coral font-medium tracking-widest uppercase mb-6">
+              {text.tag}
             </p>
+
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-semibold text-dark leading-[1.1] mb-8">
+              {text.greeting}
+              <br />
+              <span className="text-coral">{text.name}</span>
+            </h1>
+
+            <p className="text-lg md:text-xl text-dark-muted leading-relaxed max-w-lg mb-10">
+              {text.desc}
+              <br />
+              <span className="text-dark-secondary italic font-serif">
+                {text.slogan}
+              </span>
+            </p>
+
+            <div className="flex items-center gap-6">
+              <motion.a
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                href="mailto:hugocandoit@163.com"
+                className="inline-flex items-center gap-2 bg-dark text-cream-50 px-7 py-3.5 text-sm font-medium rounded-full hover:bg-dark-secondary transition-colors duration-300"
+              >
+                {text.cta}
+              </motion.a>
+              <a
+                href="/assets/resume.pdf"
+                target="_blank"
+                className="text-sm text-dark-muted hover:text-coral transition-colors duration-200 underline underline-offset-4"
+              >
+                {text.resume}
+              </a>
+            </div>
           </motion.div>
 
-          {/* 照片区域 - 右侧 */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="order-1 md:order-2 flex justify-center md:justify-end"
+            transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
+            className="md:col-span-2 order-1 md:order-2 flex justify-center"
           >
-            <div className="relative w-72 h-72 md:w-96 md:h-96">
+            <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden bg-cream-200">
               <Image
                 src="/assets/photo.jpg"
-                alt="胡修齐"
+                alt="Hugo Hu"
                 fill
                 className="object-cover"
                 priority
@@ -80,6 +94,20 @@ export default function Hero() {
             </div>
           </motion.div>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.2 }}
+          className="hidden md:flex justify-center mt-20"
+        >
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 2, repeat: Infinity }}
+          >
+            <ArrowDown className="w-5 h-5 text-dark-muted/50" />
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

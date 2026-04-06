@@ -2,136 +2,153 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import { useLang } from './LanguageContext';
 
 interface EducationCard {
-  school: string;
-  degree: string;
+  school: { zh: string; en: string };
+  degree: { zh: string; en: string };
   period: string;
   image: string;
-  highlight?: string;
-  courses?: string[];
+  highlight?: { zh: string; en: string };
+  courses?: { zh: string; en: string }[];
   schoolLink?: string;
   programLink?: string;
 }
 
 const educations: EducationCard[] = [
   {
-    school: '香港科技大学',
-    degree: '数据建模（硕士）',
-    period: '2025.09 ～ 2026.10',
+    school: { zh: '香港科技大学', en: 'HKUST' },
+    degree: { zh: '数据建模（硕士）', en: 'MSc in Data Modeling' },
+    period: '2025.09 — 2026.10',
     image: '/assets/HKUST.jpeg',
-    courses: ['统计机器学习', '随机过程', '量化时间序列', '信息科学'],
+    courses: [
+      { zh: '统计机器学习', en: 'Statistical ML' },
+      { zh: '随机过程', en: 'Stochastic Processes' },
+      { zh: '量化时间序列', en: 'Quantitative Time Series' },
+      { zh: '信息科学', en: 'Information Science' },
+    ],
     schoolLink: 'https://hkust.edu.hk/',
     programLink: 'https://msdm.hkust.edu.hk/',
   },
   {
-    school: '同济大学',
-    degree: '工业工程（本科）',
-    period: '2021.09 ～ 2025.06',
+    school: { zh: '同济大学', en: 'Tongji University' },
+    degree: { zh: '工业工程（本科）', en: 'BSc in Industrial Engineering' },
+    period: '2021.09 — 2025.06',
     image: '/assets/Tongji.jpeg',
-    courses: ['数据科学', '机器学习', '统计学', '运筹学', '物流与供应链管理', 'Python', 'C++'],
+    courses: [
+      { zh: '数据科学', en: 'Data Science' },
+      { zh: '机器学习', en: 'Machine Learning' },
+      { zh: '统计学', en: 'Statistics' },
+      { zh: '运筹学', en: 'Operations Research' },
+      { zh: '物流与供应链管理', en: 'Supply Chain' },
+      { zh: 'Python', en: 'Python' },
+      { zh: 'C++', en: 'C++' },
+    ],
     schoolLink: 'https://www.tongji.edu.cn/',
     programLink: 'https://mefaculty.tongji.edu.cn/info/1054/3581.htm',
   },
   {
-    school: '成都市实验外国语学校',
-    degree: '理科（高中）',
-    period: '2018.09 ～ 2021.06',
+    school: { zh: '成都市实验外国语学校', en: 'Chengdu Experimental Foreign Languages School' },
+    degree: { zh: '理科（高中）', en: 'High School (Science)' },
+    period: '2018.09 — 2021.06',
     image: '/assets/CDEFLS.jpeg',
-    highlight: '高考 666（满分 750），全省 top 0.2%',
+    highlight: { zh: '高考 666 / 750，全省 top 0.2%', en: 'Gaokao 666/750, Top 0.2% in Province' },
   },
 ];
 
+const sectionTitle = {
+  zh: { tag: 'Education', heading: '教育背景', courseLabel: '专业课程' },
+  en: { tag: 'Education', heading: 'Education', courseLabel: 'Courses' },
+};
+
 export default function Education() {
+  const { lang } = useLang();
+  const title = sectionTitle[lang];
+
   return (
-    <section className="py-20 px-4 bg-white">
-      <div className="max-w-5xl mx-auto">
-        <motion.h2
+    <section id="education" className="py-24 md:py-32 px-6">
+      <div className="max-w-4xl mx-auto">
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-4xl md:text-5xl font-serif font-bold text-[#051c2c] mb-16 text-center"
+          className="mb-16"
         >
-          教育背景
-        </motion.h2>
+          <p className="text-sm text-coral font-medium tracking-widest uppercase mb-3">{title.tag}</p>
+          <h2 className="text-3xl md:text-4xl font-serif font-semibold text-dark">
+            {title.heading}
+          </h2>
+        </motion.div>
 
-        <div className="space-y-8">
+        <div className="space-y-6">
           {educations.map((edu, index) => (
             <motion.div
-              key={edu.school}
+              key={edu.school.zh}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-[#f5f5f5] rounded-none p-8 hover:bg-[#eeeeee] transition-colors duration-300"
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              className="group bg-cream-100/60 hover:bg-cream-100 rounded-2xl p-6 md:p-8 transition-all duration-300"
             >
-              <div className="flex items-start gap-6">
-                <div className="flex-shrink-0 w-20 h-20 md:w-24 md:h-24 relative overflow-hidden">
+              <div className="flex items-start gap-5">
+                <div className="flex-shrink-0 w-14 h-14 md:w-16 md:h-16 rounded-xl overflow-hidden bg-cream-200">
                   <Image
                     src={edu.image}
-                    alt={edu.school}
-                    width={96}
-                    height={96}
+                    alt={edu.school[lang]}
+                    width={64}
+                    height={64}
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="flex-1">
-                  <div className="mb-2">
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 mb-1">
                     {edu.schoolLink ? (
                       <a
                         href={edu.schoolLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-2xl md:text-3xl font-serif font-bold text-[#051c2c] hover:text-[#0047bb] transition-colors"
+                        className="text-xl font-serif font-semibold text-dark hover:text-coral transition-colors"
                       >
-                        {edu.school}
+                        {edu.school[lang]}
                       </a>
                     ) : (
-                      <h3 className="text-2xl md:text-3xl font-serif font-bold text-[#051c2c]">
-                        {edu.school}
+                      <h3 className="text-xl font-serif font-semibold text-dark">
+                        {edu.school[lang]}
                       </h3>
                     )}
+                    <span className="text-sm text-dark-muted">{edu.period}</span>
                   </div>
-                  
-                  <div className="mb-1">
-                    {edu.programLink ? (
-                      <a
-                        href={edu.programLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-lg text-[#666666] hover:text-[#0047bb] transition-colors inline-block"
-                      >
-                        {edu.degree}
-                      </a>
-                    ) : (
-                      <p className="text-[#666666] text-lg">{edu.degree}</p>
-                    )}
-                  </div>
-                  
-                  <p className="text-[#666666] text-sm mb-3">{edu.period}</p>
-                  
+
+                  {edu.programLink ? (
+                    <a
+                      href={edu.programLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-dark-muted hover:text-coral transition-colors"
+                    >
+                      {edu.degree[lang]}
+                    </a>
+                  ) : (
+                    <p className="text-sm text-dark-muted">{edu.degree[lang]}</p>
+                  )}
+
                   {edu.highlight && (
-                    <span className="inline-block bg-[#0047bb] text-white px-4 py-2 text-sm font-medium mb-4">
-                      {edu.highlight}
+                    <span className="inline-block mt-3 bg-coral/10 text-coral px-3 py-1 rounded-full text-xs font-medium">
+                      {edu.highlight[lang]}
                     </span>
                   )}
 
                   {edu.courses && (
-                    <div className="mt-4">
-                      <h4 className="text-sm font-bold text-[#051c2c] mb-2 uppercase tracking-wide">
-                        专业课程
-                      </h4>
-                      <div className="flex flex-wrap gap-2">
-                        {edu.courses.map((course) => (
-                          <span
-                            key={course}
-                            className="bg-white text-[#666666] px-3 py-1 text-sm border border-[#e0e0e0]"
-                          >
-                            {course}
-                          </span>
-                        ))}
-                      </div>
+                    <div className="flex flex-wrap gap-1.5 mt-4">
+                      {edu.courses.map((course) => (
+                        <span
+                          key={course.zh}
+                          className="bg-cream-50 text-dark-muted px-2.5 py-1 text-xs rounded-full border border-cream-300"
+                        >
+                          {course[lang]}
+                        </span>
+                      ))}
                     </div>
                   )}
                 </div>
